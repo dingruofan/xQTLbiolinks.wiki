@@ -1,6 +1,4 @@
-### Examples
-
-> Visualilzation of eQTL, sQTL, gene expression across tissues.
+### Visualilzation of eQTL, sQTL, gene expression across tissues.
 
 ```r
 xQTLvisual_eqtl("KIF15")
