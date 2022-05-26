@@ -1,8 +1,8 @@
-### To view documentation for each function, type `?functin name` in the R console, like: `?xQTLquery_gene`.
+To view documentation for each function, type `?functin name` in the R console, like: `?xQTLquery_gene`.
 
 xQTLbiolinks current export the following functions:
 
-1. #### Query:
+1. **Query**:
 
    - **`xQTLquery_gene`**: query basic information (including gene name, symbol, position and description, etc ) of genes.
    - **`xQTLquery_geneAll`**: fetch basic information of all genes.
@@ -12,7 +12,7 @@ xQTLbiolinks current export the following functions:
    - **`xQTLquery_sampleByTissue`**: query sample's details with samples' IDs.
    - **`xQTLquery_tissue`**: Fetch all detail information of a specified tissue or all tissues.
 
-2. #### Download
+2. **Download**
 
    - **`xQTLdownload_eqtl`**: download significant or unsignificant eQTL data of a tissue or across all tissues.
    - **`xQTLdownload_eqtlSig`**: download significant eQTL associations of a tissue or across all tissues.
@@ -26,14 +26,14 @@ xQTLbiolinks current export the following functions:
    - **`xQTLdownload_geneMedExp`**: download genes' median expression in a tissue or across all tissues.
    - **`xQTLdownload_ld`**: download linkage disequilibrium data of the variants associated with this gene.
 
-3. #### Ananlysis
+3. **Ananlysis**
 
    - **`xQTLanalyze_getSentinelSnp`**: detect sentinel SNPs in a given GWAS dataset.
    - **`xQTLanalyze_getTraits`**: identify trait genes with sentinel SNPs:
    - **`xQTLanalyze_coloc`**: conduct colocalization analysis with detected gene.
    - **`xQTLanalyze_TSExp`**: perform tissue-specific expression analysis.
 
-4. #### Visulization
+4. **Visulization**
 
    - **`xQTLvisual_eqtl`**: plot significance of all eQTL associations for a gene across tissues.
 
@@ -50,6 +50,3 @@ xQTLbiolinks current export the following functions:
    - **`xQTLvisual_locusZoom`**: plot locuszoom for showing regional information of the association signal relative to genomic position
 
    - **`xQTLvisual_locusCompare`**: visualize the colocalization of association summary statistics.
-
-     
-
