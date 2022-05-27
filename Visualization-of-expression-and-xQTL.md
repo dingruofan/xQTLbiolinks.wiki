@@ -39,7 +39,7 @@ expEqtl <- xQTLvisual_eqtlExp(variantName="rs78378222", gene ="TP53",
 ```
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_eqtlExp.png" alt="plot" height=25% width=25% />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_eqtlExp.png" alt="plot" height=35% width=35% />
 </p>
 
 
@@ -52,5 +52,5 @@ expSqtl <- xQTLvisual_sqtlExp(variantName="chr11_66561248_T_C_b38",variantType="
 ```
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_sqtlExp.png" alt="plot" height=28% width=28% />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_sqtlExp.png" alt="plot" height=38% width=38% />
 </p>
