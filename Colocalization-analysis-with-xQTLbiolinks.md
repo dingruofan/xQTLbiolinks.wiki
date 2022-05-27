@@ -91,8 +91,7 @@
 
    ```R
    outputs <- rbindlist(lapply( unique(traitsAll$gencodeId), function(x){ # using gencode ID.
-     xQTLanalyze_coloc(gwasDF, x, tissueSiteDetail=tissueSiteDetail)$coloc_Out_summary 
-     }))
+     xQTLanalyze_coloc(gwasDF, x, tissueSiteDetail=tissueSiteDetail)$coloc_Out_summary }))
    ```
 
    > *outputs* is a data.table that combined all results of *coloc_Out_summary* of all genes.
