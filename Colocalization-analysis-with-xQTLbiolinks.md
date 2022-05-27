@@ -143,7 +143,7 @@
    >Locuszoom plot of eQTL signals:
    
    ```r
-   p_eqtl <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, pos=position, pValue.eqtl)], 
+   p_eqtl <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.eqtl)], 
                                   highlightSnp = "rs13120565", legend=FALSE)
    ```
    
