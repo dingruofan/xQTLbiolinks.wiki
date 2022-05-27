@@ -1,104 +1,169 @@
 > **An example of coloclization analysis.**
 
-1. Download and load a summary statistics dataset (GRCH38) from GWAS Catalog:
+1. Download and load an example file of summary statistics dataset (GRCh38).
 
    ```r
-   # http://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST006001-GCST007000/GCST006572/harmonised/30038396-GCST006572-EFO_0008354.h.tsv.gz
-   gwasDF <- fread("D:\\OneDrive\\PC\\PostDoc\\xQTLbiolinks\\30038396-GCST006572-EFO_0008354.h.tsv.gz")
-   # extract columns.
-   gwasDF<- gwasDF[,.(rsid = hm_rsid, chr=hm_chrom, position=hm_pos, P=p_value, maf=hm_effect_allele_frequency)]
+   gwasDF <- fread("https://raw.githubusercontent.com/dingruofan/exampleData/master/gwas/AD/gwasDFsub.txt")
    ```
 
-2. Filter sentinel snps, and convert to GRCH38 if its genome version is GRCH37:
-   ```r
-   sentinelSnpDF <- xQTLanalyze_getSentinelSnp(gwasDF, 
-                                               centerRange=1e4,
-                                               genomeVersion="grch38")
-   ```
+   In this example, a data.table object  of 16538 (rows) x 5 (cols)  is loaded. Five columns are required (arbitrary column names is supported, but columns must be as the following order):
 
-3. Identify trait genes for each sentinel SNPs:
+   `Col 1`. "variants" (character), , using an rsID (e.g. "rs11966562");
+   `Col 2`. "chromosome" (character), one of the chromosome from chr1-chr22;
+   `Col 3`. "postion" (integer), genome position of snp.
+   `Col 4`. "P-value" (numeric).
+   `Col 5`. "MAF" (numeric). Allel frequency.
 
-   ```r
-   traitsAll <- xQTLanalyze_getTraits(sentinelSnpDF, detectRange=1e4)
    ```
-   Totally, [2615] associations between [1103] traits genes and [1617] SNPs are detected
+   head(gwasDF)
+   ```
    
-4. Download eGenes for the tissue of interest, then get the overlap of eGenes and trait genes to reduce the number of trait genes:
+   | rsid       | chr   | position | P   | maf    |
+   | :--------- | :---- | :------- | -------- | ------ |
+   | rs13120565 | chr4 | 10702513 | 5.66e-10 | 0.6429 |
+   | rs4697781 | chr4 | 10703243 | 8.94e-10 | 0.6446 |
+   | rs4697779 | chr4 | 10701187 | 5.74e-09 | 0.3231 |
+   | rs4697780 | chr4 | 10701381 | 5.95e-09 | 0.3231 |
+   | rs4547789 | chr4 | 10702891 | 1.46e-08 | 0.3197 |
+   | rs11726285 | chr4 | 10700944 | 1.47e-08 | 0.3214 |
+
+
+2. Filter sentinel snps. We recommend converting the genome version of the GWAS file to GRCh38 if that is GRCh37 (run with parameter: `genomeVersion="grch37"`; `grch37To38=TRUE`, and package `rtracklayer`is required).
 
    ```r
-   tissueSiteDetail <- "Brain - Cerebellum"
-   egeneDF <- xQTLdownload_egene(tissueSiteDetail = tissueSiteDetail) #11240
+   sentinelSnpDF <- xQTLanalyze_getSentinelSnp(gwasDF, pValueThreshold = 5e-08)
+   ```
+   After filtering, a sentinel SNP with P-value<5e-8 is detected in this example:
+
+   ```R
+   sentinelSnpDF
    ```
 
-   Get the overlap of eGenes and trait genes.
+   | rsid       | chr  | position | pValue   | maf    |
+   | ---------- | ---- | -------- | -------- | ------ |
+   | rs13120565 | chr4 | 10702513 | 5.66e-10 | 0.6429 |
+
+3. Identify trait genes for each sentinel SNPs. Trait genes are genes that located in the range of 1Mb (default, can be changed with parameter `detectRange`) of sentinel SNPs. Besides, In order to reduce the number of trait genes and thus reduce the running time, we take the overlap of eGenes and trait genes as the final output.
+
    ```r
-   traitsAll <- traitsAll[gencodeId %in% egeneDF$gencodeId] 
+   tissueSiteDetail="Brain - Cerebellum"
+   traitsAll <- xQTLanalyze_getTraits(sentinelSnpDF, detectRange=1e6, tissueSiteDetail=tissueSiteDetail)
    ```
-   In total of 341 trait gene left.
-   
-5. Following three steps of colocalization analysis are encapsulated in one function `xQTLanalyze_coloc`:
+   Totally, 3 associations between 3 traits genes and 1 SNPs are detected
+
+   ```R
+   traitsAll
+   ```
+
+   | chromosome | geneStart | geneEnd  | geneStrand | geneSymbol    | gencodeId          | rsid       | position | pValue   | maf    |
+   | ---------- | --------- | -------- | ---------- | ------------- | ------------------ | ---------- | -------- | -------- | ------ |
+   | chr4       | 11393150  | 11429765 | -          | HS3ST1        | ENSG00000002587.9  | rs13120565 | 10702513 | 5.66e-10 | 0.6429 |
+   | chr4       | 10486395  | 10684865 | -          | CLNK          | ENSG00000109684.14 | rs13120565 | 10702513 | 5.66e-10 | 0.6429 |
+   | chr4       | 10068089  | 10073019 | -          | RP11-448G15.3 | ENSG00000261490.1  | rs13120565 | 10702513 | 5.66e-10 | 0.6429 |
+
+4. Conduct colocalization analysis. Following three steps of colocalization analysis are encapsulated in one function `xQTLanalyze_coloc`:
+
    - Retrieved all associations from EBI eQTL catalogue for a specified gene.
    - Merge the data.frame of GWAS and eQTL by rsid.
-   - Perform colocalization analysis using coloc package.
+   - Perform colocalization analysis using`coloc` package.
 
-   
-   Conduct colocalization analysis for each trait gene with this function using a for loop:
+   **For a single trait gene**, like *CLNK* in above table, colocalization analysis can be performed with:
+
    ```r
-   colocResultAll <- data.table()
-   traitGenes <- unique(traitsAll$geneSymbol)
-    for(i in 1:length(traitGenes)){
-      colocResult <- xQTLanalyze_coloc(gwasDF, traitGenes[i], tissueSiteDetail=tissueSiteDetail)
-      colocResult <- colocResult$coloc_Out_summary
-      colocResult$gene <-traitGenes[i]
-      colocResultAll <- rbind(colocResultAll, colocResult)
-      message(format(Sys.time(), "== %Y-%b-%d %H:%M:%S ")," == Id:",i, "== Gene:",traitGenes[i], " == PP4: ", colocResult$PP.H4.abf)
-     }
+   output <- xQTLanalyze_coloc(gwasDF, "CLNK", tissueSiteDetail=tissueSiteDetail) # using gene symbol
    ```
 
-6. Visualization of the results. For the potential casual gene (RPS26, PP4=0.998) with the largest value of PP4:
+   > *output* is a list, including three parts: *coloc_Out_summary*, *gwasEqtlInfo*, and *gwasEqtlInfo*.
 
-   >prepare data:
-   
-   ```r
-   eqtlAsso <- xQTLdownload_eqtlAllAsso("RPS26", tissueSiteDetail = tissueSiteDetail, withB37VariantId=FALSE)
-   gwasDF <- gwasDF[,.(rsid, chrom=paste0("chr",chr), maf, pValue=P, position)]
-   eqtlAsso <- eqtlAsso[,.(rsid=snpId, maf, pValue, position=as.numeric(pos))]
-   gwasEqtldata <- merge(gwasDF,eqtlAsso,by=c("rsid", "position"), suffixes = c(".gwas",".eqtl"))
    ```
-   
+   output$coloc_Out_summary
+   ```
+
+   | nsnps | PP.H0.abf    | PP.H1.abf   | PP.H2.abf    | PP.H3.abf  | PP.H4.abf | traitGene |
+   | ----- | ------------ | ----------- | ------------ | ---------- | --------- | --------- |
+   | 7108  | 7.097893e-11 | 1.32221e-07 | 3.890211e-06 | 0.00625302 | 0.993743  | CLNK      |
+
+   **For multiple trait genes**, a for loop or lapply function can be used to get all genes' outputs.
+
+   ```R
+   outputs <- rbindlist(lapply( unique(traitsAll$gencodeId), function(x){ # using gencode ID.
+     xQTLanalyze_coloc(gwasDF, x, tissueSiteDetail=tissueSiteDetail)$coloc_Out_summary 
+     }))
+   ```
+
+   > *outputs* is a data.table that combined all results of *coloc_Out_summary* of all genes.
+
+   ```R
+   outputs
+   ```
+
+   | nsnps | PP.H0.abf    | PP.H1.abf    | PP.H2.abf    | PP.H3.abf  | PP.H4.abf  | traitGene          |
+   | ----- | ------------ | ------------ | ------------ | ---------- | ---------- | ------------------ |
+   | 6453  | 1.730172e-05 | 3.218423e-02 | 6.603463e-05 | 0.12199027 | 0.84574216 | ENSG00000002587.9  |
+   | 7108  | 7.097893e-11 | 1.322210e-07 | 3.890211e-06 | 0.00625302 | 0.99374296 | ENSG00000109684.14 |
+   | 6601  | 5.287051e-05 | 9.848309e-02 | 4.801374e-04 | 0.89435622 | 0.00662768 | ENSG00000261490.1  |
+
+5. Visualization of the results. For the potential casual gene (***ENSG00000187323.11***, PP4=**0.9937**).
+
+   > Merge the variants of GWAS and eQTL dataset by rsid.
+
+   ```r
+   eqtlAsso <- xQTLdownload_eqtlAllAsso(gene="ENSG00000109684.14", 
+                                        tissueSiteDetail = tissueSiteDetail, withB37VariantId=FALSE)
+   gwasEqtldata <- merge(gwasDF, eqtlAsso[,.(rsid=snpId, position=pos, maf, pValue)],
+                         by=c("rsid", "position"), suffixes = c(".gwas",".eqtl"))
+   ```
+
    >P-value distribution and comparison of the signals of GWAS and eQTL:
-   
+
    ```r
-   p1 <- xQTLvisual_locusCompare( gwasEqtldata[,.(rsid, pValue.eqtl)], 
-                                  gwasEqtldata[,.(rsid, pValue.gwas)] )
+   p1 <- xQTLvisual_locusCompare(gwasEqtldata[,.(rsid, pValue.eqtl)], 
+                                 gwasEqtldata[,.(rsid, pValue.gwas)], legend_position = "bottomright")
    ```
    <p align="center">
    <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/compare.png" alt="plot" height=50% width=50% />
    </p>
+
+   ![image-20220527113023835](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\compare.png)
+
+   >Locuszoom plot of GWAS signals:
+
+   ```r
+   p_gwas <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)])
+   ```
+
+   ![image-20220527113329149](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\gwas.png)
+
+   
+
+   
+
+   <p align="center">
+   <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/gwas.png" alt="plot" height=50% width=50% />
+   </p>
+
    
    >Locuszoom plot of eQTL signals:
    
    ```r
-   p_eqtl <- xQTLvisual_locusZoom( gwasEqtldata[,.(rsid, chrom, pos=position, pValue.eqtl)])
+   p_eqtl <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, pos=position, pValue.eqtl)], 
+                                  highlightSnp = "rs13120565")
    ```
+   ![image-20220527113454097](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\eqtl.png)
+   
    <p align="center">
    <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/eqtl.png" alt="plot" height=50% width=50% />
    </p>
    
-   >Locuszoom plot of GWAS signals:
-   
-   ```r
-   p_gwas <- xQTLvisual_locusZoom( gwasEqtldata[,.(rsid, chrom, pos=position, pValue.gwas)])
-   ```
-   <p align="center">
-   <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/gwas.png" alt="plot" height=50% width=50% />
-   </p>
-   
+
    >Violin plot of normalized exprssion of eQTL:
    
    ```r
-   p_eqtlExp <- xQTLvisual_eqtlExp("rs1131017", "RPS26", tissueSiteDetail = tissueSiteDetail)
+   p_eqtlExp <- xQTLvisual_eqtlExp("rs13120565", "ENSG00000109684.14", tissueSiteDetail = tissueSiteDetail)
    ```
+   ![image-20220527113621041](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\exp.png)
+   
+   
    <p align="center">
    <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/exp.png" alt="plot" height=30% width=30% />
    </p>
