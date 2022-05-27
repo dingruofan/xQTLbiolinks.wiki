@@ -9,10 +9,14 @@
    In this example, a data.table object  of 16538 (rows) x 5 (cols)  is loaded. Five columns are required (arbitrary column names is supported, but columns must be as the following order):
 
    `Col 1`. "variants" (character), , using an rsID (e.g. "rs11966562");
+
    `Col 2`. "chromosome" (character), one of the chromosome from chr1-chr22;
-   `Col 3`. "postion" (integer), genome position of snp.
-   `Col 4`. "P-value" (numeric).
-   `Col 5`. "MAF" (numeric). Allel frequency.
+
+   `Col 3`. "postion" (integer), genome position of snp;
+
+   `Col 4`. "P-value" (numeric);
+
+   `Col 5`. "MAF" (numeric). Allel frequency;
 
    ```
    head(gwasDF)
