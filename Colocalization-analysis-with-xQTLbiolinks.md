@@ -124,7 +124,7 @@
                                  gwasEqtldata[,.(rsid, pValue.gwas)], legend_position = "bottomright")
    ```
    <p align="center">
-   <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/compare.png" alt="plot" height=50% width=50% />
+   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/compare.png" alt="plot" height=50% width=50% />
    </p>
 
 
@@ -136,7 +136,7 @@
 
 
    <p align="center">
-   <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/gwas.png" alt="plot" height=50% width=50% />
+   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/gwas.png" alt="plot" height=50% width=50% />
    </p>
 
    
@@ -148,7 +148,7 @@
    ```
    
    <p align="center">
-   <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/eqtl.png" alt="plot" height=50% width=50% />
+   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/eqtl.png" alt="plot" height=50% width=50% />
    </p>
    
 
@@ -159,6 +159,6 @@
    ```   
    
    <p align="center">
-   <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/exp.png" alt="plot" height=30% width=30% />
+   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/exp.png" alt="plot" height=30% width=30% />
    </p>
    
