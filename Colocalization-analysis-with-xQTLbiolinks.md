@@ -120,7 +120,7 @@
    >P-value distribution and comparison of the signals of GWAS and eQTL:
 
    ```r
-   p1 <- xQTLvisual_locusCompare(gwasEqtldata[,.(rsid, pValue.eqtl)], 
+   p_scatter<- xQTLvisual_locusCompare(gwasEqtldata[,.(rsid, pValue.eqtl)], 
                                  gwasEqtldata[,.(rsid, pValue.gwas)], legend_position = "bottomright")
    ```
    <p align="center">
