@@ -127,7 +127,6 @@
    <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/compare.png" alt="plot" height=50% width=50% />
    </p>
 
-   ![image-20220527113023835](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\compare.png)
 
    >Locuszoom plot of GWAS signals:
 
@@ -135,11 +134,6 @@
    p_gwas <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)])
    ```
 
-   ![image-20220527113329149](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\gwas.png)
-
-   
-
-   
 
    <p align="center">
    <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/gwas.png" alt="plot" height=50% width=50% />
@@ -152,7 +146,6 @@
    p_eqtl <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, pos=position, pValue.eqtl)], 
                                   highlightSnp = "rs13120565")
    ```
-   ![image-20220527113454097](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\eqtl.png)
    
    <p align="center">
    <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/eqtl.png" alt="plot" height=50% width=50% />
@@ -163,9 +156,7 @@
    
    ```r
    p_eqtlExp <- xQTLvisual_eqtlExp("rs13120565", "ENSG00000109684.14", tissueSiteDetail = tissueSiteDetail)
-   ```
-   ![image-20220527113621041](C:\Users\DELL\AppData\Roaming\Typora\typora-user-images\exp.png)
-   
+   ```   
    
    <p align="center">
    <img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/exp.png" alt="plot" height=30% width=30% />
