@@ -131,7 +131,7 @@
    >Locuszoom plot of GWAS signals:
 
    ```r
-   p_gwas <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)])
+   p_gwas <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)], legend=FALSE)
    ```
 
 
@@ -144,7 +144,7 @@
    
    ```r
    p_eqtl <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, pos=position, pValue.eqtl)], 
-                                  highlightSnp = "rs13120565")
+                                  highlightSnp = "rs13120565", legend=FALSE)
    ```
    
    <p align="center">
