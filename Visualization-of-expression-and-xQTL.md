@@ -5,8 +5,9 @@ xQTLvisual_eqtl("KIF15")
 ```
 
 <p align="center">
-<img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/7793e6ffaca063635afd2236918c6060.png" alt="eqtl" height=60% width=60%  />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_eqtl.png" alt="eqtl" height=60% width=60%  />
 </p>
+
 
 
 ```r
@@ -15,8 +16,9 @@ xQTLvisual_eqtl("KIF15")
 ```
 
 <p align="center">
-<img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/9c8c3aa9d5a42a371910caad89d3a50c.png" alt="plot" height=60% width=60% />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_genesExp.png" alt="plot" height=60% width=60% />
 </p>
+
 
 
 
@@ -25,8 +27,9 @@ geneExpTissues <- xQTLvisual_geneExpTissues("TP53",toTissueSite=TRUE)
 ```
 
 <p align="center">
-<img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/1652407865008.png" alt="plot" height=100% width=100% />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/geneExpTissues.png" alt="plot" height=100% width=100% />
 </p>
+
 
 
 
@@ -36,8 +39,9 @@ expEqtl <- xQTLvisual_eqtlExp(variantName="rs78378222", gene ="TP53",
 ```
 
 <p align="center">
-<img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/1653233488636.png" alt="plot" height=25% width=25% />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_eqtlExp.png" alt="plot" height=25% width=25% />
 </p>
+
 
 
 
@@ -48,9 +52,5 @@ expSqtl <- xQTLvisual_sqtlExp(variantName="chr11_66561248_T_C_b38",variantType="
 ```
 
 <p align="center">
-<img src="https://github.com/dingruofan/xQTLbiolinks/blob/master/img/1653233514115.png" alt="plot" height=28% width=28% />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_sqtlExp.png" alt="plot" height=28% width=28% />
 </p>
-
-
-
- 
