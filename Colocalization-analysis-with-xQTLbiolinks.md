@@ -136,7 +136,7 @@
 
 
    <p align="center">
-   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/gwas.png" alt="plot" height=50% width=50% />
+   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/gwas_legendF.png" alt="plot" height=50% width=50% />
    </p>
 
    
@@ -148,7 +148,7 @@
    ```
    
    <p align="center">
-   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/eqtl.png" alt="plot" height=50% width=50% />
+   <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/eqtl_legendF.png" alt="plot" height=50% width=50% />
    </p>
    
 
