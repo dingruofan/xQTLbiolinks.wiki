@@ -132,6 +132,7 @@
 
    ```r
    p_gwas <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)], legend=FALSE)
+   p_gwas 
    ```
 
 
@@ -145,6 +146,7 @@
    ```r
    p_eqtl <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.eqtl)], 
                                   highlightSnp = "rs13120565", legend=FALSE)
+   p_eqtl 
    ```
    
    <p align="center">
@@ -156,6 +158,7 @@
    
    ```r
    p_eqtlExp <- xQTLvisual_eqtlExp("rs13120565", "ENSG00000109684.14", tissueSiteDetail = tissueSiteDetail)
+   p_eqtlExp 
    ```   
    
    <p align="center">
