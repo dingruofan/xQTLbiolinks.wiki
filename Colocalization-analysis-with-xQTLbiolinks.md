@@ -120,9 +120,8 @@
    >P-value distribution and comparison of the signals of GWAS and eQTL:
 
    ```r
-   p_scatter<- xQTLvisual_locusCompare(gwasEqtldata[,.(rsid, pValue.eqtl)], 
-                                 gwasEqtldata[,.(rsid, pValue.gwas)], legend_position = "bottomright")
-   p_scatter
+   xQTLvisual_locusCompare(gwasEqtldata[,.(rsid, pValue.eqtl)], 
+                           gwasEqtldata[,.(rsid, pValue.gwas)], legend_position = "bottomright")
    ```
    <p align="center">
    <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/compare.png" alt="plot" height=50% width=50% />
@@ -132,8 +131,7 @@
    >Locuszoom plot of GWAS signals:
 
    ```r
-   p_gwas <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)], legend=FALSE)
-   p_gwas 
+   xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)], legend=FALSE)
    ```
 
 
@@ -145,9 +143,8 @@
    >Locuszoom plot of eQTL signals:
    
    ```r
-   p_eqtl <- xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.eqtl)], 
+   xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.eqtl)], 
                                   highlightSnp = "rs13120565", legend=FALSE)
-   p_eqtl 
    ```
    
    <p align="center">
@@ -158,8 +155,7 @@
    >Violin plot of normalized exprssion of eQTL:
    
    ```r
-   p_eqtlExp <- xQTLvisual_eqtlExp("rs13120565", "ENSG00000109684.14", tissueSiteDetail = tissueSiteDetail)
-   p_eqtlExp 
+   xQTLvisual_eqtlExp("rs13120565", "ENSG00000109684.14", tissueSiteDetail = tissueSiteDetail)
    ```   
    
    <p align="center">
