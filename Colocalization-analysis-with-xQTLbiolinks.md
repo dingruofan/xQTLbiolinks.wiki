@@ -122,6 +122,7 @@
    ```r
    p_scatter<- xQTLvisual_locusCompare(gwasEqtldata[,.(rsid, pValue.eqtl)], 
                                  gwasEqtldata[,.(rsid, pValue.gwas)], legend_position = "bottomright")
+   p_scatter
    ```
    <p align="center">
    <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/compare.png" alt="plot" height=50% width=50% />
