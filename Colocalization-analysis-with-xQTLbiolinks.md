@@ -131,7 +131,7 @@
    >Locuszoom plot of GWAS signals:
 
    ```r
-   xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)], legend=FALSE)
+   xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.gwas)])
    ```
 
 
@@ -144,7 +144,7 @@
    
    ```r
    xQTLvisual_locusZoom(gwasEqtldata[,.(rsid, chrom, position, pValue.eqtl)], 
-                                  highlightSnp = "rs13120565", legend=FALSE)
+                        highlightSnp = "rs13120565")
    ```
    
    <p align="center">
@@ -165,7 +165,7 @@
    >You can also combine locuscompare and locuszoom plot using `xQTLvisual_locusCombine`:
    ```r
    xQTLvisual_locusCombine(gwasEqtldata[,c("rsid","chrom", "position", "pValue.gwas", "pValue.eqtl")], 
-                           highlightSnp="rs13120565", legend_position="bottomright")
+                           highlightSnp="rs13120565")
    ```   
    <p align="center">
    <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_locusCombine.png" alt="plot" height=100% width=100% />
