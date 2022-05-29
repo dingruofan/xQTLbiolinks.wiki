@@ -164,7 +164,8 @@
 
    >You can also combine locuscompare and locuszoom plot using `xQTLvisual_locusCombine`:
    ```r
-   xQTLvisual_locusCombine(gwasEqtldata, highlightSnp="rs13120565", legend_position="bottomright")
+   xQTLvisual_locusCombine(gwasEqtldata[,c("rsid","chrom", "position", "pValue.gwas", "pValue.eqtl")], 
+                           highlightSnp="rs13120565", legend_position="bottomright")
    ```   
    <p align="center">
    <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_locusCombine.png" alt="plot" height=100% width=100% />
