@@ -1,6 +1,6 @@
 > **An example of coloclization analysis.**
 
-1. Download and load an example file of summary statistics dataset (GRCh38).
+1. **Download and load an example file of summary statistics dataset (GRCh38)**.
 
    ```r
    gwasDF <- fread("https://raw.githubusercontent.com/dingruofan/exampleData/master/gwas/AD/gwasDFsub.txt")
@@ -32,7 +32,7 @@
    | rs11726285 | chr4 | 10700944 | 1.47e-08 | 0.3214 |
 
 
-2. Filter sentinel snps. We recommend converting the genome version of the GWAS file to GRCh38 if that is GRCh37 (run with parameter: `genomeVersion="grch37"`; `grch37To38=TRUE`, and package `rtracklayer`is required).
+2. **Filter sentinel snps.** We recommend converting the genome version of the GWAS file to GRCh38 if that is GRCh37 (run with parameter: `genomeVersion="grch37"`; `grch37To38=TRUE`, and package `rtracklayer`is required).
 
    ```r
    sentinelSnpDF <- xQTLanalyze_getSentinelSnp(gwasDF, pValueThreshold = 5e-08)
@@ -47,7 +47,7 @@
    | ---------- | ---- | -------- | -------- | ------ |
    | rs13120565 | chr4 | 10702513 | 5.66e-10 | 0.6429 |
 
-3. Identify trait genes for each sentinel SNPs. Trait genes are genes that located in the range of 1Mb (default, can be changed with parameter `detectRange`) of sentinel SNPs. Besides, In order to reduce the number of trait genes and thus reduce the running time, we take the overlap of eGenes and trait genes as the final output.
+3. **Identify trait genes for each sentinel SNPs.** Trait genes are genes that located in the range of 1Mb (default, can be changed with parameter `detectRange`) of sentinel SNPs. Besides, In order to reduce the number of trait genes and thus reduce the running time, we take the overlap of eGenes and trait genes as the final output.
 
    ```r
    tissueSiteDetail="Brain - Cerebellum"
@@ -65,7 +65,7 @@
    | chr4       | 10486395  | 10684865 | -          | CLNK          | ENSG00000109684.14 | rs13120565 | 10702513 | 5.66e-10 | 0.6429 |
    | chr4       | 10068089  | 10073019 | -          | RP11-448G15.3 | ENSG00000261490.1  | rs13120565 | 10702513 | 5.66e-10 | 0.6429 |
 
-4. Conduct colocalization analysis. Following three steps of colocalization analysis are encapsulated in one function `xQTLanalyze_coloc`:
+4. **Conduct colocalization analysis.** Following three steps of colocalization analysis are encapsulated in one function `xQTLanalyze_coloc`:
 
    - Retrieved all associations from EBI eQTL catalogue for a specified gene.
    - Merge the data.frame of GWAS and eQTL by rsid.
@@ -106,7 +106,7 @@
    | 7108  | 7.097893e-11 | 1.322210e-07 | 3.890211e-06 | 0.00625302 | 0.99374296 | ENSG00000109684.14 |
    | 6601  | 5.287051e-05 | 9.848309e-02 | 4.801374e-04 | 0.89435622 | 0.00662768 | ENSG00000261490.1  |
 
-5. Visualization of the results. For the potential casual gene (***ENSG00000187323.11***, PP4=**0.9937**).
+5. **Visualization of the results.** For the potential casual gene (***ENSG00000187323.11***, PP4=**0.9937**).
 
    > Merge the variants of GWAS and eQTL dataset by rsid.
 
