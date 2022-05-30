@@ -3,6 +3,8 @@
 1. **Download and load an example file of summary statistics dataset (GRCh38)**.
 
    ```r
+   library(data.table)
+   library(xQTLbiolinks)
    gwasDF <- fread("https://raw.githubusercontent.com/dingruofan/exampleData/master/gwas/AD/gwasDFsub.txt")
    ```
 
