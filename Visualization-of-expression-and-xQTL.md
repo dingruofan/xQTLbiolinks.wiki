@@ -52,6 +52,7 @@ expSqtl <- xQTLvisual_sqtlExp(variantName="chr11_66561248_T_C_b38",variantType="
 </p>
 
 >LocusZoom plot for **GWAS** dataset:
+
 ```
 library(data.table)
 gwasDF <- fread("https://gitee.com/stronghoney/exampleData/raw/master/gwasChr6Sub4.txt")
@@ -63,7 +64,9 @@ cowplot::plot_grid(p_all, p_sub, align = "h", ncol = 2)
 <p align="center">
 <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_locusZoom.png" alt="plot" height=90% width=90% />
 </p>
+
 >LocusZoom plot for **eQTL** signals of a gene of interest:
+
 ```
 eqtlAsso <- xQTLdownload_eqtlAllAsso("RP11-385F7.1",
                                      tissueSiteDetail = "Brain - Cortex",withB37VariantId=FALSE)
@@ -84,3 +87,6 @@ xQTLvisual_locusCompare( eqtlDF, gwasDF, legend_position="topleft")
 <p align="center">
 <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_locusCompare.png" alt="plot" height=45% width=45% />
 </p>
+
+
+
