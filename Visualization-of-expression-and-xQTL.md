@@ -83,6 +83,7 @@ p_all <- xQTLvisual_locusZoom(eqtlAsso[,c("snpId", "chrom", "pos", "pValue")], h
 p_sub <- xQTLvisual_locusZoom(eqtlAsso[,c("snpId", "chrom", "pos", "pValue")], highlightSnp="rs4711878",                                   posRange="chr6:47.3e6-47.9e6")
 cowplot::plot_grid(p_all, p_sub, align = "h", ncol = 2)
 ```
+
 <p align="center">
 <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_locusZoom_eQTL1.png" alt="plot" height=90% width=90% />
 </p>
@@ -99,6 +100,7 @@ xQTLvisual_locusCompare( eqtlDF, gwasDF, legend_position="topleft")
 <p align="center">
 <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_locusCompare.png" alt="plot" height=45% width=45% />
 </p>
+
 ```R
 gwasEqtldata <- data.table::fread("https://raw.githubusercontent.com/dingruofan/exampleData/master/gwas/AD/gwasEqtldata.txt")
 xQTLvisual_locusCombine(gwasEqtldata, highlightSnp="rs13120565")
