@@ -20,10 +20,18 @@ xQTLvisual_eqtl("KIF15")
 </p>
 
 
+```R
+geneExpTissues <- xQTLvisual_geneExpTissues("TP53", tissues=c("Lung", "Brain","Ovary"))
+```
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_tissueExp.png" alt="plot" height=70% width=70% />
+</p>
+
 
 
 ```r
-geneExpTissues <- xQTLvisual_geneExpTissues("TP53",toTissueSite=TRUE)
+geneExpTissues <- xQTLvisual_geneExpTissues("TP53")
 ```
 
 <p align="center">
@@ -54,7 +62,7 @@ expSqtl <- xQTLvisual_sqtlExp(variantName="chr11_66561248_T_C_b38",variantType="
 
 >LocusZoom plot for **GWAS** dataset:
 
-```
+```R
 library(data.table)
 gwasDF <- fread("https://gitee.com/stronghoney/exampleData/raw/master/gwasChr6Sub4.txt")
 p_all <- xQTLvisual_locusZoom(gwasDF)
@@ -68,17 +76,20 @@ cowplot::plot_grid(p_all, p_sub, align = "h", ncol = 2)
 
 >LocusZoom plot for **eQTL** signals of a gene of interest:
 
-```
+```R
 eqtlAsso <- xQTLdownload_eqtlAllAsso("RP11-385F7.1",
                                      tissueSiteDetail = "Brain - Cortex",withB37VariantId=FALSE)
-xQTLvisual_locusZoom(eqtlAsso[,c("snpId", "chrom", "pos", "pValue")], highlightSnp="rs4711878" )
+p_all <- xQTLvisual_locusZoom(eqtlAsso[,c("snpId", "chrom", "pos", "pValue")], highlightSnp="rs4711878" )
+p_sub <- xQTLvisual_locusZoom(eqtlAsso[,c("snpId", "chrom", "pos", "pValue")], highlightSnp="rs4711878",                                   posRange="chr6:47.3e6-47.9e6")
+cowplot::plot_grid(p_all, p_sub, align = "h", ncol = 2)
 ```
 <p align="center">
-<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_locusZoom_eQTL.png" alt="plot" height=45% width=45% />
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_locusZoom_eQTL1.png" alt="plot" height=90% width=90% />
 </p>
 
 
-```
+
+```R
 library(data.table)
 eqtlDF <-fread("https://gitee.com/stronghoney/exampleData/raw/master/eqtl/eqtlAsso1.txt")
 gwasDF <-fread("https://gitee.com/stronghoney/exampleData/raw/master/gwas/AD/gwasChr6Sub3.txt")
@@ -88,6 +99,12 @@ xQTLvisual_locusCompare( eqtlDF, gwasDF, legend_position="topleft")
 <p align="center">
 <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/visualization_locusCompare.png" alt="plot" height=45% width=45% />
 </p>
+```R
+gwasEqtldata <- data.table::fread("https://raw.githubusercontent.com/dingruofan/exampleData/master/gwas/AD/gwasEqtldata.txt")
+xQTLvisual_locusCombine(gwasEqtldata, highlightSnp="rs13120565")
+```
 
-
+<p align="center">
+<img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_locusCombine.png" alt="plot" height=90% width=90% />
+</p>
 
