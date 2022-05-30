@@ -41,6 +41,7 @@ expEqtl <- xQTLvisual_eqtlExp(variantName="rs78378222", gene ="TP53",
 <p align="center">
 <img src="https://raw.githubusercontent.com/dingruofan/xQTLbiolinks/master/img/xQTLvisual_eqtlExp.png" alt="plot" height=35% width=35% />
 </p>
+
 ```r
 expSqtl <- xQTLvisual_sqtlExp(variantName="chr11_66561248_T_C_b38",variantType="variantId",
                               phenotypeId ="chr11:66348070:66353455:clu_8500:ENSG00000255468.6",
