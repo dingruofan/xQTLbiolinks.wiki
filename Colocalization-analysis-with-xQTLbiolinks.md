@@ -14,7 +14,7 @@
 
    `Col 2`. "chromosome" (character), one of the chromosome from chr1-chr22;
 
-   `Col 3`. "postion" (integer), genome position of snp;
+   `Col 3`. "position" (integer), genome position of snp;
 
    `Col 4`. "P-value" (numeric);
 
