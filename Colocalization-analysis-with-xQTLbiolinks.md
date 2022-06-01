@@ -49,7 +49,7 @@
    | ---------- | ---- | -------- | -------- | ------ |
    | rs13120565 | chr4 | 10702513 | 5.66e-10 | 0.6429 |
 
-3. **Identify trait genes for each sentinel SNPs.** Trait genes are genes that located in the range of 1Mb (default, can be changed with parameter `detectRange`) of sentinel SNPs. Besides, In order to reduce the number of trait genes and thus reduce the running time, we take the overlap of eGenes and trait genes as the final output.
+3. **Identify trait genes for each sentinel SNPs.** Trait genes are genes that located in the range of 1Mb (default, can be changed with parameter `detectRange`) of sentinel SNPs. Besides, In order to reduce the number of trait genes and thus reduce the running time, we take the overlap of eGenes and trait genes as the final output of the function `xQTLanalyze_getTraits`.
 
    ```r
    tissueSiteDetail="Brain - Cerebellum"
