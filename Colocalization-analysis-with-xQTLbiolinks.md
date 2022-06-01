@@ -1,3 +1,6 @@
+## Before we start
+Users can perform colocalization analysis with xQTLbiolinks by providing their own GWAS summary statistics data.
+
 > **An example of coloclization analysis.**
 
 1. **Download and load an example file of summary statistics dataset (GRCh38)**.
